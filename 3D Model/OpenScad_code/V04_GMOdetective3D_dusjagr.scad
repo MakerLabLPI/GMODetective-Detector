@@ -216,7 +216,7 @@ difference(){
             }
  
         //window
-               #translate([ (front-window_x)/2, 0, front_height-window_h*1.7-4 ]) cube([window_x, depth-wall, window_h*1.7 ]);
+               translate([ (front-window_x)/2, 0, front_height-window_h*1.7-4 ]) cube([window_x, depth-wall, window_h*1.7 ]);
     //orange filter
 translate([ 0,wall/2, front_height-window_h*2-2]) cube([front*1.1, PCB_z/2, window_h*2.5 ]);
     
@@ -237,8 +237,11 @@ difference(){
         //tubes 
     //(considering that there is 12mm from center of LEDs to front of PCB, so in order to align tubes and LEDs, this distance should be considered carefully
         translate([wd_eppBIG+wall,wall+dist_centerLEDs,front_height-wall]) neg_tubes_eppBIG();
+   
     //blue filter slit
-    translate([ 0, wall*2, 12+ext ]) cube([front, depth, PCB_z/2 ]);   
+    #translate([ 0, wall*2, 12+ext ]) cube([front, 6, PCB_z/2 ]); 
+    #translate([ 0, wall*2+4, 12+ext+ PCB_z/2]) cube([front, 8, PCB_z/2 ]); 
+    #translate([ 0, wall*2+10, 12+ext ]) cube([front, 6, PCB_z/2 ]);   
    //orange filter
     translate([ 0,wall/2, front_height-window_h*2-4-2]) cube([front*1.1, PCB_z/2, window_h*2.5 ]);
     }
@@ -248,7 +251,9 @@ difference(){
       color("red")  cube([front, depth_sq-wall/2-PCB_z/2, cover ]);
          translate([ wall, wall/2, 0 ])  color("yellow")  cube([front-wall*2, depth_sq-wall, cover ]);
         }
-                  translate([ 0, depth_sq-wall, front_height/2])  cube([front, wall, front_height/2 ]);
+        
+        //back
+                  #translate([ 0, depth_sq-wall, front_height*0.8/2])  cube([front, wall, front_height*0.6 ]);
     }     
   
 module PCB(){
