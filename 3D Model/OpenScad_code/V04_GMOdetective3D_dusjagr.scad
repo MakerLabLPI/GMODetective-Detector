@@ -226,6 +226,8 @@ translate([ 0,wall/2, front_height-window_h*2-2]) cube([front*1.1, PCB_z/2, wind
   //PCB alignment used to check holes and LEDs are aligned
         #translate([ wall, wall, wall ]) PCB();
       }
+      //foot
+      translate([ 0, 0, -wall ])color("blue") cube([front, depth_sq*2, wall ]);
 difference(){
        color("red") cube([front, depth_sq, front_height ]);
 
