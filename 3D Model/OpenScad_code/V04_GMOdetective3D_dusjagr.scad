@@ -241,7 +241,7 @@ difference(){
     //blue filter slit
     #translate([ 0, wall*2, 12+ext ]) cube([front, 6, PCB_z/2 ]); 
     #translate([ 0, wall*2+4, 12+ext+ PCB_z/2]) cube([front, 8, PCB_z/2 ]); 
-    #translate([ 0, wall*2+10, 12+ext ]) cube([front, 6, PCB_z/2 ]);   
+    #translate([ 0, wall*2+10, 12+ext ]) cube([front, 10, PCB_z/2 ]);   
    //orange filter
     translate([ 0,wall/2, front_height-window_h*2-4-2]) cube([front*1.1, PCB_z/2, window_h*2.5 ]);
     }
